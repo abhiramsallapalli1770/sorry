@@ -46,7 +46,11 @@ musicBtn.addEventListener('click',()=>{
     }
     isPlaying=!isPlaying
 });
-
+// Save music for us.html page
+bgMusic.addEventListener('timeupdate', ()=>{
+    localStorage.setItem("musicTime", bgMusic.currentTime);
+    localStorage.setItem("musicPlaying", !bgMusic.paused);
+});
 
 forgiveBtn.addEventListener('click',()=>{
     actionButtons.classList.add('hidden');

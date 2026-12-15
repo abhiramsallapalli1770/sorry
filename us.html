@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Us 💗</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    body{ background: #000; }
+    .us-container{ max-width: 540px; width: 100%; position: relative; z-index: 1; }
+    .slide{ display: none; position: relative; border-radius: 16px; overflow: hidden; }
+    .slide.active{ display: block; animation: fadein 0.8s ease; }
+    .slide img{ width: 100%; height: 520px; object-fit: cover; display: block; }
+    .slide-caption{
+        position: absolute; bottom: 0; left: 0; right: 0;
+        padding: 60px 20px 20px;
+        background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+        color: #fff;
+        text-align: center;
+    }
+    .slide-caption h3{
+        font-size: 1.6rem; font-weight: normal;
+        text-shadow: 0 2px 20px rgba(0,0,0,0.9), 0 0 30px rgba(255,107,157,0.5);
+    }
+    .slide-caption p{
+        margin-top: 8px; font-style: italic; opacity: 0.9;
+        text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+    }
+    .nav-btns{ display: flex; justify-content: space-between; margin-top: 14px; gap: 10px; }
+    .dots{ text-align: center; margin-top: 12px; }
+    .dot{ height: 8px; width: 8px; background: #555; border-radius: 50%; display: inline-block; margin: 0 4px; cursor: pointer; }
+    .dot.active{ background: #ff6b9d; width: 22px; border-radius: 10px; }
+    .contact-box{
+        background: rgba(255,255,255,0.95); border-radius: 16px;
+        padding: 24px; margin-top: 20px; text-align: center;
+    }
+    .contact-box h2{ font-size: 1.3rem; margin-bottom: 14px; }
+    .toast{
+        position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+        background: #1a1a1a; color: #fff; padding: 12px 20px;
+        border-radius: 20px; z-index: 200; font-size: 0.9rem;
+    }
+    .fixed-music{
+        position: fixed; top: 14px; right: 14px; z-index: 99;
+    }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg"/>
+</audio>
+<button id="musicBtn" class="music-btn fixed-music">▶️ Play Song</button>
+
+<main class="container">
+<div class="us-container">
+    <h1 style="color:#fff; text-align:center;">Us 💗</h1>
+
+    <!-- SLIDESHOW -->
+    <div id="slideshow">
+        <div class="slide active">
+            <img src="us1.jpg" alt="us 1">
+            <div class="slide-caption"><h3>First Memory</h3><p>nuvvu navvithe naa roju antha baguntundi ammulu</p></div>
+        </div>
+        <div class="slide">
+            <img src="us2.jpg" alt="us 2">
+            <div class="slide-caption"><h3>Manam</h3><p>ekkada unna, em chesthunna, nuvve gurthosthav</p></div>
+        </div>
+        <div class="slide">
+            <img src="us3.jpg" alt="us 3">
+            <div class="slide-caption"><h3>Always Yours</h3><p>kopam vachina, aligina, nuvve naa Ammu</p></div>
+        </div>
+        <div class="slide">
+            <img src="us4.jpg" alt="us 4">
+            <div class="slide-caption"><h3>love you soo much ammu</h3><p>edi emina kalasi undham ammulu!</p></div>
+        </div>
+    </div>
+
+    <div class="nav-btns">
+        <button id="prevBtn" class="btn secondary">⬅ Prev</button>
+        <button id="nextBtn" class="btn primary">Next ➡</button>
+    </div>
+    <div class="dots" id="dots"></div>
+
+    <!-- CALL / MESSAGE -->
+    <div class="contact-box">
+        <h2>ipudu naatho maatladava? 🥺</h2>
+        <button id="callBtn" class="btn primary" style="width:100%; margin-bottom:10px;">📞 Call Abhi</button>
+        <p id="callOptions" class="hidden">
+            Number copied! <br>
+            <a id="callNowLink" href="tel:+919347297910" style="color:#ff6b9d; font-weight:bold; font-size:1.1rem;">Tap here to Call Now</a>
+        </p>
+        <a id="whatsappBtn" href="https://wa.me/919347297910?text=Ammu%20ninnu%20kshaminchanu%20Abhi%20💗" target="_blank" class="btn secondary" style="display:block; text-decoration:none; text-align:center; margin-top:10px;">💬 Message Abhi on WhatsApp</a>
+        <button onclick="window.location.href='index.html'" class="btn" style="width:100%; margin-top:14px;">⬅ Back to Letter</button>
+    </div>
+</div>
+</main>
+
+<p id="toast" class="toast hidden">Number copied 📋</p>
+
+<script>
+const MY_NUMBER = "919347297910"; // <-- CHANGE THIS to your number, ex: 919876543210
+
+// --- MUSIC - continues across pages ---
+const bgMusic = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+let savedTime = localStorage.getItem("musicTime");
+let wasPlaying = localStorage.getItem("musicPlaying") === "true";
+if(savedTime) bgMusic.currentTime = parseFloat(savedTime);
+if(wasPlaying){
+    bgMusic.play().catch(()=>{});
+    musicBtn.textContent = '❚❚ Pause Song';
+    musicBtn.classList.add('playing');
+}
+bgMusic.addEventListener('timeupdate', ()=>{
+    localStorage.setItem("musicTime", bgMusic.currentTime);
+});
+musicBtn.addEventListener('click', ()=>{
+    if(bgMusic.paused){
+        bgMusic.play();
+        musicBtn.textContent = '❚❚ Pause Song';
+        localStorage.setItem("musicPlaying","true");
+    } else {
+        bgMusic.pause();
+        musicBtn.textContent = '▶️ Play Song';
+        localStorage.setItem("musicPlaying","false");
+    }
+});
+
+// --- SLIDESHOW ---
+const slides = document.querySelectorAll(".slide");
+const dotsBox = document.getElementById("dots");
+let current = 0;
+slides.forEach((_, i)=>{
+    const d = document.createElement("span");
+    d.className = "dot" + (i===0 ? " active" : "");
+    d.onclick = ()=> showSlide(i);
+    dotsBox.appendChild(d);
+});
+function showSlide(n){
+    slides[current].classList.remove("active");
+    document.querySelectorAll(".dot")[current].classList.remove("active");
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add("active");
+    document.querySelectorAll(".dot")[current].classList.add("active");
+}
+document.getElementById("nextBtn").onclick = ()=> showSlide(current+1);
+document.getElementById("prevBtn").onclick = ()=> showSlide(current-1);
+setInterval(()=> showSlide(current+1), 5000); // auto slide every 5 sec
+
+// --- CALL ---
+const callBtn = document.getElementById("callBtn");
+const callOptions = document.getElementById("callOptions");
+const callNowLink = document.getElementById("callNowLink");
+const toast = document.getElementById("toast");
+callNowLink.href = "tel:+" + MY_NUMBER;
+
+callBtn.addEventListener('click', async ()=>{
+    try{
+        await navigator.clipboard.writeText("+" + MY_NUMBER);
+        toast.textContent = "Number copied 📋 +" + MY_NUMBER;
+    }catch(e){
+        toast.textContent = "Number: +" + MY_NUMBER;
+    }
+    toast.classList.remove("hidden");
+    callOptions.classList.remove("hidden");
+    setTimeout(()=> toast.classList.add("hidden"), 2500);
+});
+
+// --- WHATSAPP ---
+document.getElementById("whatsappBtn").href = `https://wa.me/${MY_NUMBER}?text=${encodeURIComponent("Abhi, ninnu kshaminchanu  maatladtham raa")}`;
+</script>
+</body>
+</html>
