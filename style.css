@@ -1,0 +1,202 @@
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+body{
+    background-color: #faf9f6;
+    background-image: url(bg.jpg);
+    background-size:cover;
+    background-position:center;
+    background-attachment: fixed;
+    color: #2c2c2c;
+    font-family: 'Georgia',serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+
+}
+
+.bg-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(250,249,246,0.55);
+    z-index: 0;
+}
+
+.container{
+    width:100%;
+    max-width: 540px;
+    position: relative;
+    z-index: 1;
+}
+
+.letter-card{
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    padding: 40px 32px;
+    box-shadow: 0 16 px 40 px rgba(0,0,0,0.08);
+    animation: fadein 0.8 ease-out;
+}
+
+.card-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 12px;
+}
+.date{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #2c2c2c;
+}
+.music-btn{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #dfd9cf;
+    background-color: #ffffff;
+    color: #2c2c2c;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.music-btn:hover{
+    background-color: #f2efe9;
+}
+
+.music-btn.playing{
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border-color: #1a1a1a;
+
+}
+
+h1{
+    font-style: normal;
+    font-weight: normal;
+    margin-bottom: 24px;
+    color: #1a1a1a;
+}
+.content p{
+    line-height: 1.75;
+    margin-bottom: 18px;
+    font-style: 1.05rem;
+    color: #333333;
+}
+
+.sign-off{
+    margin-top: 28px;
+    font-style: italic;
+}
+.sign-off span{
+    font-weight: bold;
+    font-style: normal;
+}
+.secondary:hover{
+    margin-top: 24px;
+    padding: 16px;
+    background-color: #f7f5f0;
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 0.95rem;
+    color: #2c2c2c;
+    line-height: 1.5;
+}
+
+.hidden{
+    display: none;
+}
+
+@keyframes fadein {
+    from{
+        opacity:0;
+        transform: translate(
+            12px
+        );
+    }
+    to{
+        opacity: 1;
+        transform: translate(0);
+    }
+    
+}
+.actions{
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.btn{
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #dfd9cf;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-family: system-ui, sans-serif;
+}
+.btn.primary{
+    background: #1a1a1a;
+    color: #fff;
+}
+.btn.secondary{
+    background: #f7f5f0;
+    color: #2c2c2c;
+}
+.response-msg{
+    margin-top: 24px;
+    padding: 16px;
+    background-color: #f7f5f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+/* fix these two also */
+h1{ font-size: 2rem; }
+.content p{ font-size: 1.05rem; }
+.letter-card{ box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+
+.lock-screen{
+    position: fixed;
+    inset: 0;
+    background: #faf9f6;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.lock-box{
+    background: #fff;
+    padding: 32px 24px;
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.lock-box input{
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #dfd9cf;
+    font-size: 1rem;
+    outline: none;
+    text-align: center;
+}
+.wrong{
+    color: red;
+    font-size: 0.9rem;
+}
